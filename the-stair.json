@@ -1,0 +1,197 @@
+{
+  "title": "The Stair",
+  "start": "hall",
+  "speakers": [
+    {
+      "id": "reaper",
+      "name": "The Reaper",
+      "portrait": "art/reaper.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "key",
+      "name": "Iron key"
+    },
+    {
+      "id": "lamp",
+      "name": "Cracked lamp"
+    }
+  ],
+  "variables": [],
+  "scenes": [
+    {
+      "id": "hall",
+      "background": "art/entrance.png",
+      "body": [
+        {
+          "text": "The stair goes up."
+        },
+        {
+          "speaker": "reaper",
+          "text": "Take one thing."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Take the iron key",
+          "changes": [
+            {
+              "give": "key"
+            }
+          ],
+          "to": {
+            "scene": "fortune"
+          }
+        },
+        {
+          "text": "Take the cracked lamp",
+          "changes": [
+            {
+              "give": "lamp"
+            }
+          ],
+          "to": {
+            "scene": "fortune"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fortune",
+      "background": "art/table.png",
+      "body": [
+        {
+          "text": "A cloth is spread over a low table."
+        },
+        {
+          "speaker": "reaper",
+          "text": "Pick a fortune off the fortune table."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Luck",
+          "to": {
+            "scene": "luck"
+          }
+        },
+        {
+          "text": "Your future",
+          "to": {
+            "scene": "future"
+          }
+        },
+        {
+          "text": "Omen",
+          "to": {
+            "scene": "omen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "luck",
+      "background": "art/table.png",
+      "body": [
+        {
+          "text": "Luck. A door opens for you once, and not again."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "to": {
+            "scene": "door"
+          }
+        }
+      ]
+    },
+    {
+      "id": "future",
+      "background": "art/table.png",
+      "body": [
+        {
+          "text": "Your future. What waits past the door already knows your name."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "to": {
+            "scene": "door"
+          }
+        }
+      ]
+    },
+    {
+      "id": "omen",
+      "background": "art/table.png",
+      "body": [
+        {
+          "text": "Omen. Something in the passage is already walking toward you."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Continue",
+          "to": {
+            "scene": "door"
+          }
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "background": "art/door.png",
+      "body": [
+        {
+          "text": "A door stands shut. Beside it, a passage goes black."
+        },
+        {
+          "speaker": "reaper",
+          "text": "The lock will take iron. The passage will take you either way."
+        },
+        {
+          "if": {
+            "has": "lamp"
+          },
+          "then": [
+            {
+              "text": "The lamp is cracked. It will not burn."
+            }
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "text": "Present the key",
+          "when": {
+            "has": "key"
+          },
+          "to": {
+            "ending": "beyond"
+          }
+        },
+        {
+          "text": "Feel along the wall",
+          "to": {
+            "ending": "lost"
+          }
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "beyond",
+      "outcome": "victory",
+      "text": "The door opens. The stair behind you goes dark."
+    },
+    {
+      "id": "lost",
+      "outcome": "death",
+      "text": "The passage takes you, and does not give you back."
+    }
+  ]
+}

@@ -43,6 +43,16 @@ header h1 {
   letter-spacing: 0.04em;
 }
 
+#stories {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+#stories a {
+  color: var(--muted);
+}
+
 #scene,
 #ending {
   display: flex;
@@ -88,6 +98,29 @@ header h1 {
 
 .line:last-child {
   margin-bottom: 0;
+}
+
+.typing::after {
+  content: "";
+  display: inline-block;
+  width: 0.42rem;
+  height: 0.95em;
+  margin-left: 0.12rem;
+  background: var(--accent);
+  vertical-align: text-bottom;
+  animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing::after {
+    animation: none;
+  }
 }
 
 #choices {

@@ -1,0 +1,75 @@
+title "The Stair"
+start hall
+speaker reaper "The Reaper" portrait "art/reaper.png"
+item key "Iron key"
+item lamp "Cracked lamp"
+
+scene hall background "art/entrance.png":
+"The stair goes up."
+reaper: "Take one thing."
+choice "Take the iron key":
+give key
+to scene fortune
+end
+choice "Take the cracked lamp":
+give lamp
+to scene fortune
+end
+end
+
+scene fortune background "art/table.png":
+"A cloth is spread over a low table."
+reaper: "Pick a fortune off the fortune table."
+choice "Luck":
+to scene luck
+end
+choice "Your future":
+to scene future
+end
+choice "Omen":
+to scene omen
+end
+end
+
+scene luck background "art/table.png":
+"Luck. A door opens for you once, and not again."
+choice "Continue":
+to scene door
+end
+end
+
+scene future background "art/table.png":
+"Your future. What waits past the door already knows your name."
+choice "Continue":
+to scene door
+end
+end
+
+scene omen background "art/table.png":
+"Omen. Something in the passage is already walking toward you."
+choice "Continue":
+to scene door
+end
+end
+
+scene door background "art/door.png":
+"A door stands shut. Beside it, a passage goes black."
+reaper: "The lock will take iron. The passage will take you either way."
+if has lamp:
+"The lamp is cracked. It will not burn."
+end
+choice "Present the key" when has key:
+to ending beyond
+end
+choice "Feel along the wall":
+to ending lost
+end
+end
+
+ending beyond victory:
+"The door opens. The stair behind you goes dark."
+end
+
+ending lost death:
+"The passage takes you, and does not give you back."
+end
