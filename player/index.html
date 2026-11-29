@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Story</title>
+  <link rel="stylesheet" href="player.css">
+</head>
+<body>
+  <div id="stage">
+    <header>
+      <h1 id="title"></h1>
+    </header>
+    <main id="scene" hidden>
+      <figure id="speaker-card" hidden>
+        <img id="portrait" alt="">
+        <figcaption id="speaker-name"></figcaption>
+      </figure>
+      <div id="lines"></div>
+    </main>
+    <div id="choices"></div>
+    <section id="ending" hidden>
+      <p id="outcome"></p>
+      <p id="ending-text"></p>
+      <p id="state"></p>
+    </section>
+    <p id="error" hidden></p>
+  </div>
+  <script src="player.js"></script>
+</body>
+</html>
