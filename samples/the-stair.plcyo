@@ -6,7 +6,7 @@ item lamp "Cracked lamp"
 
 scene hall background "art/entrance.png":
 "The stair goes up."
-reaper: "Take one thing."
+reaper: "Take one item."
 choice "Take the iron key":
 give key
 to scene fortune
@@ -19,7 +19,7 @@ end
 
 scene fortune background "art/table.png":
 "A cloth is spread over a low table."
-reaper: "Pick a fortune off the fortune table."
+reaper: "What will you ask the orb about?"
 choice "Luck":
 to scene luck
 end
