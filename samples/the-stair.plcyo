@@ -1,12 +1,13 @@
 title "The Stair"
 start hall
-speaker reaper "The Reaper" portrait "art/reaper.png"
+speaker reaper "The Keeper" portrait "art/reaper.png"
 item key "Iron key"
 item lamp "Cracked lamp"
 
 scene hall background "art/entrance.png":
-"The stair goes up."
-reaper: "Take one item."
+reaper: "A long hall, untouched by light."
+"At the far end, under an archway, the stair ascends."
+"Take one item."
 choice "Take the iron key":
 give key
 to scene fortune
@@ -18,12 +19,13 @@ end
 end
 
 scene fortune background "art/table.png":
-"A cloth is spread over a low table."
-reaper: "What will you ask the orb about?"
+reaper: "A cloth is spread over a low table."
+"An orb glows at its center. The candles light the table and nothing past it."
+"What will you ask the orb about?"
 choice "Luck":
 to scene luck
 end
-choice "Your future":
+choice "Future":
 to scene future
 end
 choice "Omen":
@@ -39,7 +41,7 @@ end
 end
 
 scene future background "art/table.png":
-"Your future. What waits past the door already knows your name."
+"Future. What waits past the door already knows your name."
 choice "Continue":
 to scene door
 end
@@ -53,10 +55,10 @@ end
 end
 
 scene door background "art/door.png":
-"A door stands shut. Beside it, a passage goes black."
-reaper: "The lock will take iron. The passage will take you either way."
+reaper: "A door stands shut. Beside it, a passage goes black."
+"The lock will take iron. The passage will take you either way."
 if has lamp:
-"The lamp is cracked. It will not burn."
+"The lamp is cracked. It will not illuminate."
 end
 choice "Present the key" when has key:
 to ending beyond
@@ -67,7 +69,7 @@ end
 end
 
 ending beyond victory:
-"The door opens. The stair behind you goes dark."
+"The door opens. The stair behind you goes dark. You survive...for now"
 end
 
 ending lost death:
